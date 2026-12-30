@@ -5,36 +5,184 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" href="data:," />
     <title>云莞中 · 东正路南北校区</title>
-    <style>:root{--bg:#111820;--paper:#f8f5eee6;--ink:#1a242b;--accent:#2c6252;--line:#1a242b24}*{box-sizing:border-box}html,body{background:var(--bg);width:100%;height:100%;margin:0;padding:0;font-family:PingFang SC,Microsoft YaHei,system-ui,sans-serif;overflow:hidden}#viewport{touch-action:none;width:100vw;height:100vh;display:block}.hud{top:max(12px, env(safe-area-inset-top));left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));pointer-events:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;display:flex;position:fixed}.panel{pointer-events:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:10px;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;font-size:12px;line-height:1.3;display:inline-flex}.brand{letter-spacing:.04em;color:#8f2d26;font-weight:700}.sep{color:#1a242b4d}button{border:1px solid var(--line);color:var(--ink);cursor:pointer;background:#fff;border-radius:6px;padding:4px 8px;font-size:12px}button.active{background:var(--accent);border-color:var(--accent);color:#fff}.hint{bottom:max(12px, env(safe-area-inset-bottom));left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));pointer-events:none;justify-content:space-between;align-items:flex-end;gap:8px;display:flex;position:fixed}.status{pointer-events:auto;color:#f3f0e8;background:#111820b8;border-radius:8px;max-width:72vw;padding:6px 10px;font-size:12px}.tag{color:#d8c7a3;font-size:11px}@media (max-width:560px){.panel{padding:5px 8px;font-size:11px}button{padding:3px 6px;font-size:11px}}</style>
-    <script type="module" crossorigin src="./assets/index-BhgEDOMb.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-CtX6xiKI.js">
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get("dev") === "1") {
+          document.documentElement.dataset.dev = "1";
+        }
+        var pendingBootError = null;
+        function applyBootFailure() {
+          var reloadBtn = document.getElementById("boot-reload-btn");
+          if (reloadBtn && !reloadBtn.dataset.bound) {
+            reloadBtn.dataset.bound = "1";
+            reloadBtn.addEventListener("click", function () {
+              window.location.reload();
+            });
+          }
+          if (!pendingBootError) return;
+          var overlay = document.getElementById("boot-overlay");
+          var phase = document.getElementById("boot-phase");
+          var err = document.getElementById("boot-error");
+          var actions = document.getElementById("boot-actions");
+          if (!overlay) return;
+          overlay.hidden = false;
+          if (phase) phase.textContent = "未能完成校园初始化";
+          if (err) {
+            err.textContent = pendingBootError;
+            err.hidden = false;
+          }
+          if (actions) actions.hidden = false;
+        }
+        window.__BOOT_FAIL__ = function (msg) {
+          pendingBootError = msg || "应用脚本加载失败，请检查网络连接后点击「重新加载」。";
+          applyBootFailure();
+        };
+        document.addEventListener("DOMContentLoaded", applyBootFailure, { once: true });
+        window.addEventListener(
+          "error",
+          function (event) {
+            var overlay = document.getElementById("boot-overlay");
+            if (overlay && overlay.hidden) return;
+            var target = event && event.target;
+            if (target && target.tagName === "SCRIPT") {
+              window.__BOOT_FAIL__("应用脚本加载失败，请检查网络连接后点击「重新加载」。");
+            }
+          },
+          true,
+        );
+      })();
+    </script>
+    <style>:root{--bg:#111820;--paper:#fffdf9f2;--ink:#1a242b;--accent:#215e51;--brand:#8f2d26;--line:#1a242b29}*{box-sizing:border-box}[hidden],[data-dev-only]{display:none!important}html[data-dev="1"] [data-dev-only]{display:revert!important}html,body{width:100%;height:100vh;overscroll-behavior:none;background:var(--bg);height:100dvh;margin:0;padding:0;font-family:PingFang SC,Microsoft YaHei,system-ui,sans-serif;overflow:hidden}#viewport{width:100%;height:100vh;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;height:100dvh;display:block}.hud{top:max(12px, env(safe-area-inset-top));left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));pointer-events:none;z-index:10;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;display:flex;position:fixed}.panel{pointer-events:auto;background:var(--paper);color:var(--ink);touch-action:manipulation;border:1px solid #233e3829;border-radius:10px;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 7px;font-size:12px;line-height:1.3;display:inline-flex;box-shadow:0 2px 9px #172d3917}.brand{letter-spacing:.04em;color:var(--brand);padding-left:5px;font-size:14px;font-weight:700}.sep{color:#1a242b47}.tag{color:#44564e;padding:0 4px;font-size:11px}.hud select,.hud button{font:inherit;color:var(--ink);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:0 0;border:0;border-radius:5px;min-height:28px;padding:4px 8px;font-weight:500}.hud select{color:var(--accent);background-color:#e5efea;max-width:100%;padding:3px 5px;font-weight:600}.hud button.active{background:var(--accent);color:#fff}.hud button.restore-pill{color:#fff;background:#8f2d26;font-weight:600}.hud button.icon-btn{min-width:28px;color:var(--accent);background:#e5efea;padding:4px 7px;font-weight:700}.hud button:hover:not(.active):not(.restore-pill){background:#e2eae6}.hud button:focus-visible,.hud select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.quality{background:#e5efea;border-radius:6px;display:inline-flex}.quality button.active{font-weight:700}#landmark-label{min-width:0}#time-of-day{flex:none}.hint{bottom:max(12px, env(safe-area-inset-bottom));left:max(12px, env(safe-area-inset-left));right:max(12px, env(safe-area-inset-right));pointer-events:none;z-index:8;-webkit-user-select:none;user-select:none;justify-content:space-between;align-items:flex-end;gap:8px;display:flex;position:fixed}.status{pointer-events:none;color:#f7f4ec;background:#112520ad;border-radius:8px;max-width:72vw;padding:6px 10px;font-size:11px}.hd-progress{pointer-events:none;color:#e6f2ec;white-space:nowrap;background:#112520c7;border:1px solid #ffffff29;border-radius:999px;padding:5px 9px;font-size:11px}.review-toast{left:50%;bottom:max(54px, env(safe-area-inset-bottom) + 42px);z-index:16;color:#fff;background:#112520eb;border-radius:999px;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:7px 12px;font-size:12px;display:inline-flex;position:fixed;transform:translate(-50%);box-shadow:0 4px 16px #00000047}.review-toast button{color:#fff;cursor:pointer;background:#ffffff24;border:1px solid #ffffff73;border-radius:999px;padding:3px 9px;font-size:11px}.touch-stick{left:max(18px, env(safe-area-inset-left));bottom:max(68px, env(safe-area-inset-bottom) + 56px);pointer-events:none;z-index:6;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;flex-direction:column;align-items:center;gap:5px;display:none;position:fixed}.touch-stick *{pointer-events:none}.touch-stick-ring{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);background:#11252052;border:1.5px solid #ffffff6b;border-radius:50%;justify-content:center;align-items:center;width:84px;height:84px;display:flex}.touch-stick-knob{background:#fffdf9d9;border:1.5px solid #215e51b8;border-radius:50%;width:30px;height:30px;transform:translate(0);box-shadow:0 2px 6px #00000040}.touch-stick-label{color:#fffdf9e0;text-shadow:0 1px 2px #000000a6;font-size:10px}@media (pointer:coarse){.touch-stick:not([hidden]){display:flex}.hud button,.hud select{min-width:44px;min-height:44px}}.plan-numbers{pointer-events:none;z-index:7;position:fixed;inset:0}.plan-numbers button{pointer-events:auto;cursor:pointer;background:var(--accent);color:#fff;border:1.5px solid #fff;border-radius:50%;width:23px;height:23px;padding:0;font:700 12px/1 system-ui;position:absolute;transform:translate(-50%,-50%);box-shadow:0 1px 4px #0006}.plan-numbers button:hover,.plan-numbers button:focus-visible{color:#fff;background:#ac372d;outline:2px solid #fff}.plan-scale:before{content:"";box-sizing:border-box;width:var(--scale);border:1px solid;border-width:0 1px 2px;height:6px;margin-right:7px;display:inline-block}.overlay-screen{z-index:40;background:#111820f0;justify-content:center;align-items:center;padding:20px;display:flex;position:fixed;inset:0}.overlay-card{width:min(380px,100%);color:var(--ink);background:#f8f5ee;border:1px solid #215e5138;border-radius:14px;padding:22px 20px;box-shadow:0 14px 40px #00000059}.overlay-brand{color:var(--brand);letter-spacing:.05em;margin:0 0 6px;font-size:18px;font-weight:700}.overlay-phase{color:#34444d;justify-content:space-between;gap:8px;margin:0 0 12px;font-size:13px;display:flex}.boot-bar{background:#dde7e2;border-radius:999px;width:100%;height:7px;overflow:hidden}.boot-bar-fill{background:var(--accent);border-radius:999px;width:5%;height:100%}.overlay-error{color:#7c241d;background:#fdf0ee;border-radius:8px;margin:12px 0 0;padding:10px 12px;font-size:12px;line-height:1.5}.overlay-actions{justify-content:flex-end;gap:8px;margin-top:14px;display:flex}.btn-primary,.btn-secondary{cursor:pointer;border-radius:8px;padding:8px 14px;font:600 13px/1.2 inherit}.btn-primary{background:var(--accent);color:#fff;border:0}.btn-secondary{border:1px solid var(--line);color:var(--ink);background:#fff}.modal-backdrop{z-index:30;padding:max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));background:#1118209e;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}.modal-sheet{-webkit-overflow-scrolling:touch;width:min(460px,100%);max-height:min(82vh,82dvh);color:var(--ink);touch-action:pan-y;background:#fcfaf4;border:1px solid #215e5138;border-radius:14px;padding:18px 18px 16px;overflow-y:auto;box-shadow:0 16px 42px #00000057}.modal-head{justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;display:flex}.modal-title{color:var(--accent);margin:0;font-size:16px;font-weight:700}.modal-close{border:1px solid var(--line);color:var(--ink);cursor:pointer;background:#fff;border-radius:8px;min-width:34px;min-height:34px;font-size:16px;line-height:1}.modal-section{background:#f2f5f3;border-radius:10px;margin:0 0 12px;padding:10px 12px;font-size:13px;line-height:1.55}.modal-section h3{color:var(--brand);margin:0 0 6px;font-size:13px}.modal-section ul{margin:0;padding-left:18px}.modal-section li+li{margin-top:4px}.copy-box-note{color:#34444d;margin:0 0 8px;font-size:13px}.copy-textarea{width:100%;min-height:168px;color:var(--ink);resize:vertical;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;touch-action:auto;background:#fff;border:1px solid #215e514d;border-radius:8px;padding:10px 12px;font-family:ui-monospace,Cascadia Mono,Consolas,monospace;font-size:16px;line-height:1.45}@media (max-width:780px){.plan-numbers button{width:17px;height:17px;font-size:10px}}@media (max-width:820px){.hud{justify-content:center;gap:5px}.hud .panel{justify-content:space-between;gap:2px;width:100%;max-width:390px;padding:3px 5px}.hud button,.hud select{min-height:32px;padding:4px 6px;font-size:12px}.hud .panel:first-child{flex-wrap:nowrap}#controls button{white-space:nowrap;flex:1 0 auto}#controls button.icon-btn{flex:none}.brand,.tag,.quality{flex-shrink:0}.hud .quality button{min-width:42px}.hud .sep{display:none}.hint{flex-direction:column;justify-content:center;align-items:center;gap:4px}.status{text-align:center;max-width:100%}}@media (max-width:354px){.hud button{padding:3px 4px;font-size:11px}}</style>
+    <script type="module" crossorigin src="./assets/index-CPJgLtA8.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-Df_wgoIv.js">
   </head>
   <body>
     <canvas id="viewport"></canvas>
+
+    <div class="overlay-screen" id="boot-overlay" role="status" aria-live="polite">
+      <div class="overlay-card">
+        <p class="overlay-brand">云莞中 · 东正路南北校区</p>
+        <div class="overlay-phase">
+          <span id="boot-phase">正在打开云莞中…</span>
+          <span id="boot-pct">5%</span>
+        </div>
+        <div class="boot-bar" aria-hidden="true">
+          <div class="boot-bar-fill" id="boot-bar-fill"></div>
+        </div>
+        <p class="overlay-error" id="boot-error" hidden></p>
+        <div class="overlay-actions" id="boot-actions" hidden>
+          <button type="button" class="btn-primary" id="boot-reload-btn">重新加载</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-screen" id="context-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="context-title">
+      <div class="overlay-card">
+        <p class="overlay-brand" id="context-title">渲染画面中断</p>
+        <p class="overlay-error" id="context-message">设备图形上下文暂时丢失，正在尝试恢复校园画面…</p>
+        <div class="overlay-actions">
+          <button type="button" class="btn-primary" id="context-reload-btn">刷新页面</button>
+        </div>
+      </div>
+    </div>
+
     <div class="hud">
       <div class="panel">
         <span class="brand">云莞中</span>
         <span class="sep">|</span>
         <span id="landmark-label">北区正门</span>
-        <span class="sep">|</span>
-        <span class="tag">非手机基线</span>
+        <select id="time-of-day" aria-label="日景时段" title="日景时段" hidden>
+          <option value="morning">晨光</option>
+          <option value="noon" selected>艳阳</option>
+          <option value="sunset">落日</option>
+        </select>
+        <span class="sep" data-dev-only>|</span>
+        <span class="tag" data-dev-only>非手机基线</span>
         <span class="quality" role="group" aria-label="画质">
-          <button type="button" data-quality="high" title="极致画质，开启接触阴影和雪夜泛光">极致</button>
           <button type="button" data-quality="smooth" title="流畅画质，降低显卡负荷">流畅</button>
+          <button type="button" data-quality="high" title="极致画质，开启精细接触阴影">极致</button>
         </span>
       </div>
       <div class="panel" id="controls">
-        <button data-mode="clay">白模</button>
-        <button data-mode="day">昼景</button>
-        <button data-mode="snow-night">雪夜</button>
+        <button type="button" data-mode="clay" data-dev-only>白模</button>
+        <button type="button" data-mode="day">昼景</button>
+        <button type="button" data-mode="snow-night">雪夜</button>
+        <span class="sep" data-dev-only>|</span>
+        <button type="button" data-variant="baseline" data-dev-only>基准</button>
+        <button type="button" data-variant="enhanced" data-dev-only>增强</button>
         <span class="sep">|</span>
-        <button data-variant="baseline">基准</button>
-        <button data-variant="enhanced">增强</button>
-        <span class="sep">|</span>
+        <button type="button" id="restore-standard-btn" class="restore-pill" hidden>恢复标准昼景</button>
+        <button type="button" id="review-copy-btn" title="复制当前视角链接与坐标用于审校报点（P）">报点复制</button>
+        <button type="button" id="reset-view-btn" title="回到所选机位（R）">回到机位</button>
+        <button type="button" id="help-btn" class="icon-btn" aria-label="审校操作指引" title="操作指引与待补拍清单">?</button>
       </div>
     </div>
-    <div class="hint">
-      <div class="status" id="status-text">WASD 移动，拖动环视，切换模式对照实拍。</div>
+
+    <div class="touch-stick" id="touch-stick" hidden aria-hidden="true">
+      <div class="touch-stick-ring">
+        <div class="touch-stick-knob" id="touch-stick-knob"></div>
+      </div>
+      <span class="touch-stick-label">移动</span>
     </div>
+
+    <div class="review-toast" id="review-toast" role="status" aria-live="polite" hidden>
+      <span id="review-toast-text"></span>
+      <button type="button" id="toast-manual-copy-btn" hidden>手动复制</button>
+    </div>
+
+    <div class="hint">
+      <div class="status" id="status-text">WASD 行走 · 拖动环视 · R 复位</div>
+      <div class="hd-progress" id="hd-progress" hidden>正在载入高清光图 0/22…</div>
+    </div>
+
+    <div class="modal-backdrop" id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 class="modal-title" id="help-modal-title">校园审校操作指引</h2>
+          <button type="button" class="modal-close" data-close-modal aria-label="关闭指引">×</button>
+        </div>
+        <div class="modal-section">
+          <h3>一、基本操作</h3>
+          <ul>
+            <li><strong>电脑</strong>：WASD 行走，左键拖动环视，R 回到机位，F 或双击空格开关「创造飞行」（空格升、Shift/C 降、滚轮调速），P 报点复制。</li>
+            <li><strong>手机</strong>：左下角摇杆区域滑动移动，其余区域拖动环视；点击「创造飞行」后可使用右侧升降按钮。</li>
+            <li>左上角下拉菜单可一键直达各建筑机位、全景视角与北区平面图。</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h3>二、如何精准报错</h3>
+          <ul>
+            <li>走到或飞到发现问题的位置，把画面正对问题处。</li>
+            <li>点击右上角「<strong>报点复制</strong>」，直接粘贴到微信群并补一句问题说明。</li>
+            <li>队友点开消息末尾链接即可自动还原同一坐标、朝向与时段。</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h3>三、已知待补拍与优化清单</h3>
+          <ul>
+            <li>门卫室《中小学生守则》牌面正文小字受原片清晰度限制偏糊。</li>
+            <li>邓蓉镜故居室内与 #11 银行正门待实地补拍后细化。</li>
+            <li>校外街景树木近距离观察仍有层片感。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="copy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="copy-modal-title">
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <h2 class="modal-title" id="copy-modal-title">手动复制审校报点</h2>
+          <button type="button" class="modal-close" data-close-modal aria-label="关闭复制框">×</button>
+        </div>
+        <p class="copy-box-note">长按下方文本框或按 Ctrl+C 复制后发群：</p>
+        <textarea class="copy-textarea" id="copy-modal-text" readonly spellcheck="false" aria-label="审校报点内容"></textarea>
+        <div class="overlay-actions">
+          <button type="button" class="btn-secondary" id="copy-select-all-btn">全选</button>
+          <button type="button" class="btn-primary" data-close-modal>完成</button>
+        </div>
+      </div>
+    </div>
+
   </body>
 </html>
